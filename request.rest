@@ -1,0 +1,17 @@
+### Obtener todas las notas
+GET http://localhost:3001/api/notes
+
+### Crear una nueva nota
+POST http://localhost:3001/api/notes
+Content-Type: application/json
+
+{
+  "content": "Probando desde REST Client",
+  "important": true
+}
+
+### Obtener una nota por su ID
+ GET  http://localhost:3001/api/notes/66cf2e6d9a46f84d59dfb122
+
+### eliminar una nota por su ID
+DELETE http://localhost:3001/api/notes/68b23146b1a80490a5c335c1
