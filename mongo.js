@@ -1,8 +1,18 @@
-require('dotenv').config()
+/*const app = require('./app') // importa la app ya configurada
+const config = require('./utils/config')
+const logger = require('./utils/logger')
+
+app.listen(config.PORT, () => {
+  logger.info(`Server running on port ${config.PORT}`)
+})
+/////////////////////////////////////////////////////////////////////////////////
+
 const mongoose = require('mongoose')
 const express = require('express')
 const app = express()
 const Note = require('./models/note')
+const logger = require('./utils/logger')
+const { PORT, MONGODB_URI } = require('./utils/config')
 
 // Permite que Express entienda JSON
 app.use(express.json())
@@ -17,11 +27,11 @@ app.use(express.json())
 //   process.exit(1)
 // }
 // Conexión a la base de datos
-const url = process.env.MONGODB_URI
-console.log('Connecting to', url)
+
+logger.info('Connecting to', MONGODB_URI)
 
 mongoose.set('strictQuery', false)
-mongoose.connect(url)
+mongoose.connect(MONGODB_URI)
   .then(() => console.log('Conectado a MongoDB'))
   .catch(err => console.error('Error de conexión:', err))
 
@@ -83,7 +93,7 @@ app.use(unknownEndpoint)
 
 // Middleware para manejo de errores
 const errorHandler = (error, request, response, next) => {
-  console.error(error.message)
+  logger.error(error.message)
 
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
@@ -97,8 +107,7 @@ app.use(errorHandler)
 
 
 // -----------------------------
-// Iniciar servidor
-const PORT = 3001
+
 app.listen(PORT, () => {
-  console.log(`Servidor corriendo en el puerto ${PORT}`)
-})
+  logger.info(`Servidor corriendo en el puerto ${PORT}`)
+}) */
