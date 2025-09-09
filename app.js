@@ -13,11 +13,12 @@ app.use(express.json())
 
 
 // configuracion de la conexion a la base de datos
-logger.info('Connecting to', MONGODB_URI)
-mongoose.set('strictQuery', false)
-mongoose.connect(MONGODB_URI)
+const connectionString = MONGODB_URI;
+logger.info('Connecting to', connectionString);
+mongoose.set('strictQuery', false);
+mongoose.connect(connectionString)
   .then(() => console.log('Conectado a MongoDB'))
-  .catch(err => console.error('Error de conexión:', err))
+  .catch(err => console.error('Error de conexión:', err));
   
 
 // importacion de middlewares y rutas
