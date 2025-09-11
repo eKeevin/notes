@@ -4,10 +4,12 @@ GET http://localhost:3001/api/notes
 ### Crear una nueva nota
 POST http://localhost:3001/api/notes
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImtldmludXNlciIsImlkIjoiNjhjMjA2ZDdmNDliM2FjNTdkZGI1ZjllIiwiaWF0IjoxNzU3NjEzNzAzLCJleHAiOjE3NTc3MDAxMDN9._64naL9QTaniKeO6Zu3BLz0rEuwiskSLLakvOAiKqb0
 
 {
-  "content": "Probando desde REST Client",
-  "important": true
+  "content": "otra nota mas con el token",
+  "important": true,
+  "userId": "68c206d7f49b3ac57ddb5f9e"
 }
 
 ### Obtener una nota por su ID
@@ -15,3 +17,25 @@ Content-Type: application/json
 
 ### eliminar una nota por su ID
 DELETE http://localhost:3001/api/notes/68b23146b1a80490a5c335c1
+
+### crear un nuevo usuario
+POST http://localhost:3001/api/users
+Content-Type: application/json
+
+{
+  "username": "kevin",
+  "name": "Kevin",
+  "password": "12345"
+}
+### obtener todos los usuarios
+GET http://localhost:3001/api/users
+
+
+### login user 
+POST http://localhost:3001/api/login
+Content-Type: application/json
+
+{
+  "username": "kevinuser",
+  "password": "12345"
+}

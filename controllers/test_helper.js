@@ -1,6 +1,7 @@
 const supertest = require('supertest');
 const app =  require('../app');
 const api = supertest(app);
+const user = require('../models/user');
 
 
 const initialNotes = [
@@ -19,7 +20,13 @@ return{
   contents: response.body.map(note => note.content),
   response
 }};
+const getAllUsers = async () => {
+  const users = await user.find({});
+  return users.map(u => u.toJSON());
+}
+
 
 module.exports = {
-  initialNotes, api, getAllContents
+  initialNotes, api, getAllContents, getAllUsers
 };
+

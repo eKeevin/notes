@@ -6,7 +6,10 @@ const logger = require('./utils/logger')
 const { PORT, MONGODB_URI } = require('./utils/config')
 const cors = require('cors')
 const middleware = require('./utils/middleware')
+const usersRouter = require('./controllers/users')
 const notesRouter = require('./controllers/notes')
+const loginRouter = require('./controllers/login')
+
 
 // Permite que Express entienda JSON
 app.use(express.json())
@@ -30,6 +33,12 @@ app.use(middleware.requestLogger)
 
 // rutas
 app.use('/api/notes', notesRouter)
+
+// users
+app.use('/api/users', usersRouter)
+
+//login
+app.use('/api/login', loginRouter)
 
 
 // manejo de errores
